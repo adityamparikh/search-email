@@ -54,7 +54,11 @@ public record SearchRequest(
         List<String> facetFields,
 
         @Schema(description = "Custom facet queries with labels for query-based faceting",
-                example = "[{\"label\": \"External Emails\", \"query\": \"NOT from_addr:*@company.com\"}, {\"label\": \"Meeting Related\", \"query\": \"subject:*meeting*\"}]")
+                example = """
+                        [
+                          {"label": "External Emails", "query": "NOT from_addr:*@company.com"},
+                          {"label": "Meeting Related", "query": "subject:*meeting*"}
+                        ]""")
         List<FacetQueryDefinition> facetQueries,
 
         @Schema(description = "Sort criteria for results (Solr syntax)",
