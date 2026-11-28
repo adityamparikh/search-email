@@ -38,10 +38,11 @@ public class EmailSearchController {
     @PostMapping(value = "/search", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(
             summary = "Search emails with pagination",
-            description = "Search for emails based on time range, participants, and optional full-text query. " +
-                    "Returns emails involving any of the specified participants with pagination support. " +
-                    "BCC visibility is enforced based on admin firm domain. " +
-                    "Use 'page' and 'size' parameters for pagination (defaults: page=0, size=100)."
+            description = """
+                    Search for emails based on time range, participants, and optional full-text query. \
+                    Returns emails involving any of the specified participants with pagination support. \
+                    BCC visibility is enforced based on admin firm domain. \
+                    Use 'page' and 'size' parameters for pagination (defaults: page=0, size=100)."""
     )
     @ApiResponses(value = {
             @ApiResponse(
@@ -86,8 +87,9 @@ public class EmailSearchController {
     @PostMapping(value = "/count", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(
             summary = "Get hit count",
-            description = "Get the total count of emails matching the search criteria without returning the actual documents. " +
-                    "This is more efficient when you only need the total count for pagination calculations."
+            description = """
+                    Get the total count of emails matching the search criteria without returning the actual documents. \
+                    This is more efficient when you only need the total count for pagination calculations."""
     )
     @ApiResponses(value = {
             @ApiResponse(
@@ -120,9 +122,10 @@ public class EmailSearchController {
     @PostMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     @Operation(
             summary = "Stream emails",
-            description = "Stream emails in real-time for large data dumps. " +
-                    "Returns a stream of email documents matching the search criteria. " +
-                    "Suitable for exporting large datasets."
+            description = """
+                    Stream emails in real-time for large data dumps. \
+                    Returns a stream of email documents matching the search criteria. \
+                    Suitable for exporting large datasets."""
     )
     @ApiResponses(value = {
             @ApiResponse(
